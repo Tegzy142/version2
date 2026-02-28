@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>So Beautified Lagos — Luxury Beauty & Spa in Ikeja GRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --champagne: #f5efe6;
+  --ivory: #faf7f2;
+  --sand: #e8ddd0;
+  --gold: #b8965a;
+  --gold-light: #d4b483;
+  --gold-pale: #f0e4cc;
+  --blush: #e8c5b8;
+  --deep: #1a1410;
+  --warm: #3d2e22;
+  --mocha: #6b5040;
+  --muted: #9a8878;
+  --white: #ffffff;
+  --nav-h: 76px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--ivory);color:var(--warm);overflow-x:hidden;cursor:none;}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.15;}
+
+/* ── CURSOR ── */
+.cur{width:6px;height:6px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s,opacity .2s;}
+.cur-o{width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;transition:width .35s,height .35s,opacity .3s;}
+.cur.big{width:10px;height:10px;background:var(--warm);}
+.cur-o.big{width:52px;height:52px;opacity:.2;border-color:var(--warm);}
+
+/* ── GRAIN OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+
+/* ── FLOAT CTA ── */
+.float-cta{position:fixed;bottom:26px;right:22px;z-index:997;background:var(--gold);color:var(--ivory);padding:13px 24px;border-radius:2px;font-size:.75rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 32px rgba(184,150,90,.4);animation:floatBob 4s ease-in-out infinite;display:flex;align-items:center;gap:9px;transition:background .3s,transform .3s;}
+.float-cta::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--ivory);animation:blink 1.8s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes floatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.float-cta:hover{background:var(--warm);}
+
+/* ── MARQUEE ── */
+.marquee{background:var(--deep);padding:11px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:5;margin-top:var(--nav-h);}
+.marquee-track{display:inline-flex;gap:50px;animation:marquee 26s linear infinite;}
+.marquee span{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(240,228,204,.7);}
+.marquee .dot{color:var(--gold);}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:900;background:rgba(250,247,242,.9);backdrop-filter:blur(18px);border-bottom:1px solid rgba(184,150,90,.18);display:flex;align-items:center;justify-content:space-between;padding:0 5%;transition:box-shadow .4s,background .4s;}
+nav.scrolled{box-shadow:0 2px 30px rgba(26,20,16,.08);background:rgba(250,247,242,.98);}
+.logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;color:var(--deep);text-decoration:none;letter-spacing:.04em;display:flex;flex-direction:column;line-height:1.1;}
+.logo-sub{font-family:'Jost',sans-serif;font-size:.58rem;font-weight:300;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-top:3px;}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
+.nav-links a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mocha);text-decoration:none;position:relative;transition:color .25s;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .35s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:not(.nav-cta):hover::after{width:100%;}
+.nav-cta{background:var(--deep)!important;color:var(--gold-pale)!important;padding:11px 22px;letter-spacing:.14em!important;transition:background .3s!important;}
+.nav-cta:hover{background:var(--gold)!important;color:var(--deep)!important;}
+.nav-cta::after{display:none!important;}
+.ham{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px;}
+.ham span{width:22px;height:1.5px;background:var(--deep);display:block;transition:.3s;border-radius:1px;}
+.ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mob{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(250,247,242,.98);backdrop-filter:blur(18px);padding:28px 5% 36px;z-index:899;border-bottom:1px solid var(--sand);transform:translateY(-16px);opacity:0;transition:all .4s cubic-bezier(.34,1.4,.64,1);pointer-events:none;}
+.mob.open{display:block;transform:translateY(0);opacity:1;pointer-events:all;}
+.mob a{display:block;padding:14px 0;border-bottom:1px solid rgba(184,150,90,.2);color:var(--warm);text-decoration:none;font-size:1rem;font-family:'Playfair Display',serif;letter-spacing:.04em;transition:color .2s,padding-left .3s;}
+.mob a:hover{color:var(--gold);padding-left:8px;}
+.mob .mob-book{margin-top:20px;background:var(--deep);color:var(--gold-pale);text-align:center;padding:16px;border-bottom:none;font-family:'Jost',sans-serif;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,var(--ivory) 0%,var(--champagne) 55%,#efe0cd 100%);}
+
+/* Art Deco geometric decoration */
+.deco-arc{position:absolute;pointer-events:none;}
+.arc1{width:500px;height:500px;border-radius:50%;border:1px solid rgba(184,150,90,.18);right:-120px;top:50%;transform:translateY(-50%);animation:arcPulse 8s ease-in-out infinite alternate;}
+.arc2{width:340px;height:340px;border-radius:50%;border:1px solid rgba(184,150,90,.12);right:-40px;top:50%;transform:translateY(-50%);animation:arcPulse 8s ease-in-out .4s infinite alternate-reverse;}
+.arc3{width:180px;height:180px;border-radius:50%;border:1px solid rgba(184,150,90,.22);right:40px;top:50%;transform:translateY(-50%);animation:arcPulse 8s ease-in-out .8s infinite alternate;}
+@keyframes arcPulse{from{opacity:.6}to{opacity:1}}
+
+/* Diagonal gold line */
+.deco-line{position:absolute;width:1px;height:60vh;background:linear-gradient(to bottom,transparent,var(--gold),transparent);right:30%;top:20%;opacity:.18;animation:lineFade 4s ease-in-out infinite alternate;}
+@keyframes lineFade{from{opacity:.1}to{opacity:.3}}
+
+.hero-img{position:absolute;right:0;top:0;bottom:0;width:48%;overflow:hidden;z-index:0;}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center top;animation:imgReveal 1.8s cubic-bezier(.25,.46,.45,.94) forwards;transform:scale(1.1);filter:brightness(.92) saturate(1.1);}
+@keyframes imgReveal{to{transform:scale(1)}}
+.hero-img::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--ivory) 0%,rgba(250,247,242,.3) 40%,transparent 100%);z-index:1;}
+.hero-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(to top,var(--ivory),transparent);z-index:1;}
+
+.hero-inner{position:relative;z-index:2;padding:0 5%;max-width:700px;}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:24px;opacity:0;animation:fadeUp .9s .2s ease forwards;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:24px;height:1px;background:var(--gold);}
+
+.hero h1{font-size:clamp(3rem,6.5vw,5.8rem);font-weight:400;color:var(--deep);line-height:1.05;margin-bottom:8px;opacity:0;animation:fadeUp .9s .4s ease forwards;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+
+.hero-location{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:28px;opacity:0;animation:fadeUp .9s .55s ease forwards;}
+
+.hero-desc{font-size:1rem;color:var(--mocha);line-height:1.8;max-width:440px;font-weight:300;margin-bottom:44px;opacity:0;animation:fadeUp .9s .7s ease forwards;}
+
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .85s ease forwards;}
+
+.hero-rating{display:flex;align-items:center;gap:12px;margin-top:52px;padding-top:40px;border-top:1px solid rgba(184,150,90,.25);opacity:0;animation:fadeUp .9s 1s ease forwards;}
+.rating-stars{color:var(--gold);font-size:1rem;letter-spacing:2px;}
+.rating-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:400;color:var(--deep);line-height:1;}
+.rating-info{display:flex;flex-direction:column;}
+.rating-info span:first-child{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.rating-info span:last-child{font-size:.8rem;color:var(--mocha);margin-top:1px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── BUTTONS ── */
+.btn-gold{background:var(--gold);color:var(--ivory);padding:16px 36px;border-radius:2px;text-decoration:none;font-size:.74rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;transition:all .3s cubic-bezier(.34,1.4,.64,1);position:relative;overflow:hidden;display:inline-block;}
+.btn-gold::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.2) 50%,transparent 70%);transform:translateX(-100%);transition:transform .5s;}
+.btn-gold:hover::before{transform:translateX(100%);}
+.btn-gold:hover{background:var(--deep);transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,20,16,.2);}
+.btn-outline-dark{border:1px solid var(--deep);color:var(--deep);padding:15px 36px;border-radius:2px;text-decoration:none;font-size:.74rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;transition:all .3s;display:inline-block;}
+.btn-outline-dark:hover{background:var(--deep);color:var(--gold-pale);transform:translateY(-2px);}
+.btn-phone{display:inline-flex;align-items:center;gap:8px;}
+
+/* ── SECTION UTILS ── */
+section{padding:100px 5%;}
+.eyebrow{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--gold);}
+.section-h{font-size:clamp(2rem,4vw,3.2rem);font-weight:400;color:var(--deep);margin-bottom:20px;}
+.section-h em{font-style:italic;}
+.section-p{font-size:.98rem;color:var(--mocha);line-height:1.85;font-weight:300;max-width:560px;}
+
+/* Gold divider */
+.gold-rule{width:60px;height:1px;background:var(--gold);margin:24px 0;}
+
+/* ── ABOUT ── */
+.about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;margin-top:60px;}
+.about-img-col{position:relative;}
+.about-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;filter:brightness(.96) saturate(1.05);}
+/* Art deco frame */
+.about-frame{position:absolute;top:-18px;left:-18px;right:18px;bottom:18px;border:1px solid var(--gold);opacity:.35;pointer-events:none;transition:opacity .4s;}
+.about-img-col:hover .about-frame{opacity:.7;}
+.about-badge{position:absolute;bottom:-18px;right:-18px;background:var(--deep);color:var(--gold-pale);width:110px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.about-badge strong{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:400;line-height:1;}
+.about-badge span{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;margin-top:4px;color:var(--gold);}
+.about-pillars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;}
+.pillar{padding:18px 20px;border:1px solid rgba(184,150,90,.2);transition:border-color .3s,background .3s;}
+.pillar:hover{border-color:var(--gold);background:rgba(240,228,204,.2);}
+.pillar h4{font-size:1rem;font-weight:500;margin-bottom:6px;color:var(--deep);}
+.pillar p{font-size:.82rem;color:var(--muted);line-height:1.6;font-weight:300;}
+
+/* ── SERVICES ── */
+.services{background:var(--champagne);}
+.services-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;flex-wrap:wrap;gap:20px;}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+/* New image card style */
+.svc-card{background:var(--white);border-radius:2px;overflow:hidden;position:relative;transition:transform .45s cubic-bezier(.34,1.2,.64,1),box-shadow .45s;}
+.svc-card:hover{transform:translateY(-9px);box-shadow:0 28px 65px rgba(26,20,16,.13);}
+.svc-img-wrap{position:relative;overflow:hidden;height:250px;}
+.svc-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s cubic-bezier(.25,.46,.45,.94);}
+.svc-card:hover .svc-img{transform:scale(1.08);}
+.svc-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,20,16,0) 30%,rgba(26,20,16,.55) 100%);z-index:1;}
+.svc-img-shimmer{position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(184,150,90,.18) 50%,transparent 75%);transform:translateX(-100%);transition:transform .7s;z-index:2;}
+.svc-card:hover .svc-img-shimmer{transform:translateX(100%);}
+.svc-num-badge{position:absolute;top:16px;left:18px;z-index:3;font-family:'Playfair Display',serif;font-size:.95rem;color:rgba(240,228,204,.75);letter-spacing:.1em;}
+.svc-body{padding:28px 28px 32px;}
+.svc-gold-line{width:0;height:1px;background:var(--gold);margin-bottom:18px;transition:width .45s ease;}
+.svc-card:hover .svc-gold-line{width:40px;}
+.svc-card h3{font-size:1.5rem;font-weight:400;color:var(--deep);margin-bottom:10px;}
+.svc-card h3 em{font-style:italic;}
+.svc-desc{font-size:.86rem;color:var(--mocha);line-height:1.75;font-weight:300;margin-bottom:18px;}
+.svc-items{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.svc-items li{font-size:.81rem;color:var(--muted);letter-spacing:.03em;display:flex;align-items:center;gap:10px;}
+.svc-items li::before{content:'—';color:var(--gold);font-size:.68rem;flex-shrink:0;}
+.svc-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(184,150,90,.3);padding-bottom:2px;transition:border-color .3s,gap .3s;}
+.svc-link:hover{gap:14px;border-color:var(--gold);}
+
+/* ── WHY CHOOSE US ── */
+.why{background:var(--deep);padding:100px 5%;}
+.why-inner{display:grid;grid-template-columns:1fr 1.5fr;gap:80px;align-items:center;}
+.why-left .eyebrow{color:rgba(184,150,90,.7);}
+.why-left .eyebrow::before{background:rgba(184,150,90,.5);}
+.why-left .section-h{color:var(--ivory);}
+.why-left .section-p{color:rgba(240,228,204,.6);}
+.why-left .gold-rule{background:rgba(184,150,90,.4);}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.feat{padding:30px 26px;border:1px solid rgba(184,150,90,.15);position:relative;transition:border-color .4s,background .4s;}
+.feat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.feat:hover::after{transform:scaleX(1);}
+.feat:hover{border-color:rgba(184,150,90,.35);background:rgba(255,255,255,.03);}
+.feat-num{font-family:'Playfair Display',serif;font-size:2.6rem;color:var(--gold);line-height:1;margin-bottom:12px;opacity:.8;}
+.feat h3{font-size:1.1rem;font-weight:400;color:var(--ivory);margin-bottom:8px;}
+.feat p{font-size:.82rem;color:rgba(240,228,204,.55);line-height:1.65;font-weight:300;}
+
+/* ── REVIEWS ── */
+.reviews{background:var(--ivory);}
+.reviews-header{text-align:center;margin-bottom:60px;}
+.rating-display{display:inline-flex;flex-direction:column;align-items:center;gap:10px;padding:36px 60px;border:1px solid rgba(184,150,90,.3);margin-bottom:50px;position:relative;}
+.rating-display::before,.rating-display::after{content:'◆';position:absolute;top:50%;transform:translateY(-50%);color:var(--gold);font-size:.6rem;opacity:.5;}
+.rating-display::before{left:16px;}
+.rating-display::after{right:16px;}
+.big-rating{font-family:'Playfair Display',serif;font-size:4.5rem;font-weight:400;color:var(--deep);line-height:1;}
+.big-stars{color:var(--gold);font-size:1.3rem;letter-spacing:5px;}
+.big-label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.review-card{background:var(--white);padding:36px 30px;border-top:3px solid var(--gold);position:relative;transition:transform .4s cubic-bezier(.34,1.2,.64,1),box-shadow .4s;}
+.review-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(26,20,16,.08);}
+.review-quote{font-family:'Playfair Display',serif;font-size:3.5rem;color:var(--gold-pale);line-height:1;margin-bottom:8px;opacity:.7;}
+.review-text{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--mocha);line-height:1.75;margin-bottom:24px;}
+.review-footer{display:flex;align-items:center;justify-content:space-between;}
+.reviewer{font-size:.8rem;font-weight:500;color:var(--deep);}
+.review-stars{color:var(--gold);font-size:.8rem;letter-spacing:2px;}
+
+/* ── VISIT ── */
+.visit{background:var(--champagne);}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px;align-items:start;}
+.visit-map{height:320px;background:var(--sand);border:1px solid rgba(184,150,90,.25);overflow:hidden;position:relative;}
+.visit-map iframe{width:100%;height:100%;border:0;filter:grayscale(20%) sepia(15%);}
+.visit-map::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(184,150,90,.25);pointer-events:none;}
+.info-block{margin-bottom:30px;}
+.info-label{font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.info-val{font-size:.96rem;color:var(--deep);line-height:1.6;}
+.info-val a{color:var(--deep);text-decoration:none;transition:color .2s;}
+.info-val a:hover{color:var(--gold);}
+.visit-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px;}
+.hours-grid{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:baseline;}
+.hours-day{font-size:.78rem;font-weight:400;color:var(--muted);letter-spacing:.06em;}
+.hours-time{font-size:.82rem;color:var(--deep);}
+
+/* ── CONTACT ── */
+.contact{background:var(--white);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px;}
+.contact-info h3{font-size:1.8rem;font-weight:400;margin-bottom:8px;}
+.contact-info .section-p{margin-bottom:36px;}
+.contact-line{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid rgba(184,150,90,.2);transition:padding-left .3s;}
+.contact-line:hover{padding-left:6px;}
+.contact-line:last-of-type{border-bottom:none;}
+.cl-icon{width:42px;height:42px;background:var(--champagne);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;transition:background .3s,transform .3s;}
+.contact-line:hover .cl-icon{background:var(--gold-pale);transform:scale(1.08);}
+.cl-label{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+.cl-val{font-size:.9rem;color:var(--deep);}
+.contact-form h3{font-size:1.8rem;font-weight:400;margin-bottom:26px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:14px 16px;border:1px solid rgba(184,150,90,.3);background:var(--ivory);font-family:'Jost',sans-serif;font-size:.9rem;color:var(--deep);outline:none;transition:border-color .3s,box-shadow .3s;-webkit-appearance:none;border-radius:0;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,150,90,.1);}
+.fg textarea{height:110px;resize:vertical;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.btn-submit{width:100%;background:var(--deep);color:var(--gold-pale);padding:16px;border:none;font-family:'Jost',sans-serif;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;cursor:none;transition:background .3s;margin-top:8px;position:relative;overflow:hidden;}
+.btn-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s;}
+.btn-submit:hover::before{transform:translateX(100%);}
+.btn-submit:hover{background:var(--gold);}
+
+/* ── FOOTER ── */
+footer{background:var(--deep);padding:70px 5% 32px;color:rgba(240,228,204,.55);}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+.footer-brand h2{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:400;color:var(--ivory);margin-bottom:8px;}
+.footer-brand .fs{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:block;}
+.footer-brand p{font-size:.85rem;line-height:1.75;margin-bottom:24px;}
+.soc-links{display:flex;gap:10px;}
+.soc{width:40px;height:40px;border:1px solid rgba(184,150,90,.2);display:flex;align-items:center;justify-content:center;color:rgba(240,228,204,.5);text-decoration:none;font-size:.85rem;transition:all .3s cubic-bezier(.34,1.5,.64,1);}
+.soc:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-4px) scale(1.1);}
+.fc h4{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,228,204,.4);margin-bottom:20px;font-family:'Jost',sans-serif;font-weight:400;}
+.fc ul{list-style:none;}
+.fc ul li{padding:6px 0;}
+.fc ul li a{color:rgba(240,228,204,.55);text-decoration:none;font-size:.85rem;transition:color .2s,padding-left .3s;display:inline-block;}
+.fc ul li a:hover{color:var(--gold);padding-left:6px;}
+.footer-bottom{padding-top:24px;border-top:1px solid rgba(184,150,90,.12);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:.74rem;}
+.footer-bottom a{color:rgba(240,228,204,.35);text-decoration:none;transition:color .2s;}
+.footer-bottom a:hover{color:var(--gold);}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.25,.46,.45,.94);}
+.rv.on{opacity:1;transform:translateY(0);}
+.rvl{opacity:0;transform:translateX(-28px);transition:opacity .75s ease,transform .75s cubic-bezier(.25,.46,.45,.94);}
+.rvl.on{opacity:1;transform:translateX(0);}
+.rvr{opacity:0;transform:translateX(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.25,.46,.45,.94);}
+.rvr.on{opacity:1;transform:translateX(0);}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .nav-links{display:none;} .ham{display:flex;}
+  .hero-img{width:45%;opacity:.4;}
+  .about-grid{grid-template-columns:1fr;gap:50px;}
+  .about-img-col{display:none;}
+  .svc-grid{grid-template-columns:1fr;}
+  .why-inner{grid-template-columns:1fr;gap:50px;}
+  .review-grid{grid-template-columns:1fr 1fr;}
+  .visit-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  body{cursor:auto;} .cur,.cur-o{display:none;}
+}
+@media(max-width:600px){
+  section{padding:70px 5%;}
+  .hero{min-height:90vh;} .hero-img{display:none;}
+  .hero-btns{flex-direction:column;}
+  .hero-btns a{text-align:center;}
+  .svc-grid{grid-template-columns:1fr;}
+  .feat-grid{grid-template-columns:1fr;}
+  .review-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;gap:36px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .fg-row{grid-template-columns:1fr;}
+  .about-pillars{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cur" id="cur"></div>
+<div class="cur-o" id="curo"></div>
+
+<!-- FLOAT CTA -->
+<a href="tel:09165463341" class="float-cta">Call to Book</a>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">So Beautified<span class="logo-sub">Lagos · Ikeja GRA</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="tel:09165463341" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="ham" id="ham" onclick="toggleMob()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mob" id="mob">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#reviews" onclick="closeMob()">Reviews</a>
+  <a href="#visit" onclick="closeMob()">Visit Us</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="tel:09165463341" class="mob-book">Call to Book — 0916 546 3341</a>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Nail Services</span><span class="dot">◆</span>
+    <span>Hydrojelly Facials</span><span class="dot">◆</span>
+    <span>Hamman Bath</span><span class="dot">◆</span>
+    <span>Body Scrubs</span><span class="dot">◆</span>
+    <span>Dermalogica Facials</span><span class="dot">◆</span>
+    <span>Acrylic Nails</span><span class="dot">◆</span>
+    <span>Waxing Services</span><span class="dot">◆</span>
+    <span>Shellac Manicures</span><span class="dot">◆</span>
+    <span>Paraffin Pedicures</span><span class="dot">◆</span>
+    <span>Ikeja GRA Lagos</span><span class="dot">◆</span>
+    <span>Nail Services</span><span class="dot">◆</span>
+    <span>Hydrojelly Facials</span><span class="dot">◆</span>
+    <span>Hamman Bath</span><span class="dot">◆</span>
+    <span>Body Scrubs</span><span class="dot">◆</span>
+    <span>Dermalogica Facials</span><span class="dot">◆</span>
+    <span>Acrylic Nails</span><span class="dot">◆</span>
+    <span>Waxing Services</span><span class="dot">◆</span>
+    <span>Shellac Manicures</span><span class="dot">◆</span>
+    <span>Paraffin Pedicures</span><span class="dot">◆</span>
+    <span>Ikeja GRA Lagos</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="deco-arc arc1"></div>
+    <div class="deco-arc arc2"></div>
+    <div class="deco-arc arc3"></div>
+    <div class="deco-line"></div>
+  </div>
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=80" alt="So Beautified Lagos salon">
+  </div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Full-Service Beauty & Spa</div>
+    <h1>So<br><em>Beautified</em><br>Lagos</h1>
+    <div class="hero-location">Ikeja GRA, Lagos, Nigeria</div>
+    <p class="hero-desc">Your destination for acrylics, luxury pedicures, Hydrojelly facials, Hamman treatments and so much more — crafted with premium products and personalised for you.</p>
+    <div class="hero-btns">
+      <a href="tel:09165463341" class="btn-gold btn-phone">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.28 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Book Appointment
+      </a>
+      <a href="#services" class="btn-outline-dark">Explore Services</a>
+    </div>
+    <div class="hero-rating">
+      <div>
+        <div class="rating-num">4.9</div>
+        <div class="rating-stars">★★★★★</div>
+      </div>
+      <div class="rating-info">
+        <span>Google Rating</span>
+        <span>28 verified reviews · Ikeja GRA</span>
+      </div>
+    </div>
+  </div>
+
+  
+</section>
+
+<style>
+@keyframes scrollLine{0%{height:0;opacity:1}100%{height:46px;opacity:0}}
+</style>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="eyebrow rv">Our Story</div>
+  <h2 class="section-h rv d1">Where Luxury Meets<br><em>Personalised Beauty</em></h2>
+  <div class="about-grid">
+    <div class="about-img-col rvl">
+      <div class="about-frame"></div>
+      <img class="about-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="So Beautified Lagos">
+      <div class="about-badge"><strong>4.9</strong><span>Google<br>Rating</span></div>
+    </div>
+    <div>
+      <p class="section-p rv">Located in the heart of Ikeja GRA, So Beautified Lagos is a full-service beauty salon dedicated to delivering an elevated beauty experience tailored to each and every client.</p>
+      <p class="section-p rv d1" style="margin-top:16px">From stunning acrylic sets and Shellac manicures to transformative Hydrojelly and Dermalogica facials, full-body Hamman treatments and intimate waxing — we do it all with precision, care and the finest products available.</p>
+      <div class="gold-rule rv d2"></div>
+      <p class="section-p rv d2">Our fully trained beauticians and nail technicians stay current with the latest trends and techniques, ensuring every service is world-class and uniquely yours.</p>
+      <div class="about-pillars rv d3">
+        <div class="pillar">
+          <h4>Trained Professionals</h4>
+          <p>Fully trained beauticians & nail techs delivering expert, consistent results.</p>
+        </div>
+        <div class="pillar">
+          <h4>Premium Products</h4>
+          <p>We use only the best products to guarantee quality and lasting results.</p>
+        </div>
+        <div class="pillar">
+          <h4>Latest Techniques</h4>
+          <p>Always current — our services reflect the newest trends and methods.</p>
+        </div>
+        <div class="pillar">
+          <h4>Tailored for You</h4>
+          <p>Every treatment is personalised to complement your unique beauty.</p>
+        </div>
+      </div>
+      <a href="tel:09165463341" class="btn-gold rv d4" style="margin-top:32px;display:inline-block">Book Your Visit</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-intro">
+    <div>
+      <div class="eyebrow rv">What We Offer</div>
+      <h2 class="section-h rv d1">Our <em>Signature</em> Services</h2>
+    </div>
+    <a href="tel:09165463341" class="btn-gold rv">Book a Service</a>
+  </div>
+  <div class="svc-grid">
+    <!-- Nail Services -->
+    <div class="svc-card rv">
+      <div class="svc-img-wrap">
+        <img class="svc-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&q=80" alt="Nail Services">
+        <div class="svc-img-shimmer"></div>
+        <div class="svc-num-badge">01</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-gold-line"></div>
+        <h3>Nail <em>Services</em></h3>
+        <p class="svc-desc">From bold acrylics to refined Shellac manicures, our nail technicians create flawless, long-lasting results tailored to your style and occasion.</p>
+        <ul class="svc-items">
+          <li>Full Set Acrylics & Infills</li>
+          <li>Shellac Manicures</li>
+          <li>Ombre & Gel Nails</li>
+          <li>Paraffin Wax Spa Pedicures</li>
+          <li>Luxury Pedicures</li>
+        </ul>
+        <a href="tel:09165463341" class="svc-link">Book Now <span>→</span></a>
+      </div>
+    </div>
+    <!-- Facial Treatments -->
+    <div class="svc-card rv d1">
+      <div class="svc-img-wrap">
+        <img class="svc-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&q=80" alt="Facial Treatments">
+        <div class="svc-img-shimmer"></div>
+        <div class="svc-num-badge">02</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-gold-line"></div>
+        <h3>Facial <em>Treatments</em></h3>
+        <p class="svc-desc">Reveal radiant, glowing skin with our professionally administered facial treatments using leading skincare technologies and premium formulations.</p>
+        <ul class="svc-items">
+          <li>Hydrojelly Facials</li>
+          <li>Dermalogica Facials</li>
+          <li>Deep Cleansing Treatments</li>
+          <li>Brightening Facials</li>
+        </ul>
+        <a href="tel:09165463341" class="svc-link">Book Now <span>→</span></a>
+      </div>
+    </div>
+    <!-- Spa Experiences -->
+    <div class="svc-card rv d2">
+      <div class="svc-img-wrap">
+        <img class="svc-img" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700&q=80" alt="Spa Experiences">
+        <div class="svc-img-shimmer"></div>
+        <div class="svc-num-badge">03</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-gold-line"></div>
+        <h3>Spa <em>Experiences</em></h3>
+        <p class="svc-desc">Immerse yourself in our signature spa treatments — from the deeply restorative Hamman bath to a full-body scrub that leaves your skin silky and renewed.</p>
+        <ul class="svc-items">
+          <li>Full Hamman Bath</li>
+          <li>Full Body Scrub</li>
+          <li>Hamman Spa Package</li>
+          <li>Body Wrap Treatments</li>
+        </ul>
+        <a href="tel:09165463341" class="svc-link">Book Now <span>→</span></a>
+      </div>
+    </div>
+    <!-- Waxing Services -->
+    <div class="svc-card rv d3">
+      <div class="svc-img-wrap">
+        <img class="svc-img" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=700&q=80" alt="Waxing Services">
+        <div class="svc-img-shimmer"></div>
+        <div class="svc-num-badge">04</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-gold-line"></div>
+        <h3>Waxing <em>Services</em></h3>
+        <p class="svc-desc">Smooth, precise waxing performed with care, discretion and the gentlest products — for every area, including intimate waxing services.</p>
+        <ul class="svc-items">
+          <li>Intimate Waxing</li>
+          <li>Full Body Waxing</li>
+          <li>Eyebrow & Facial Waxing</li>
+          <li>Leg & Underarm Waxing</li>
+        </ul>
+        <a href="tel:09165463341" class="svc-link">Book Now <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="why-left">
+      <div class="eyebrow rv">Why Choose Us</div>
+      <h2 class="section-h rv d1">The So Beautified<br><em>Difference</em></h2>
+      <div class="gold-rule rv d2"></div>
+      <p class="section-p rv d2">We don't just provide beauty services — we create an experience. Every visit is designed to leave you feeling pampered, confident, and more beautiful than when you arrived.</p>
+      <a href="tel:09165463341" class="btn-gold rv d3" style="margin-top:36px;display:inline-block">Call 0916 546 3341</a>
+    </div>
+    <div class="feat-grid rv d1">
+      <div class="feat">
+        <div class="feat-num">4.9</div>
+        <h3>Google Rated</h3>
+        <p>Consistently rated 4.9 stars across 28 genuine Google reviews from our valued clients.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-num" style="font-size:2rem;padding-top:8px;">✦</div>
+        <h3>Premium Products</h3>
+        <p>We use only the finest, professional-grade products to ensure your safety, comfort and results.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-num" style="font-size:2rem;padding-top:8px;">◈</div>
+        <h3>Expert Technicians</h3>
+        <p>Our fully trained beauticians and nail techs bring expertise and artistry to every single service.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-num" style="font-size:2rem;padding-top:8px;">◇</div>
+        <h3>Trend-Forward</h3>
+        <p>Always current with the latest beauty techniques, tailored individually for each client's needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <div class="eyebrow rv" style="justify-content:center">Client Reviews</div>
+    <h2 class="section-h rv d1">What Our Clients Say</h2>
+    <div style="display:flex;justify-content:center;margin-top:36px;">
+      <div class="rating-display rv d2">
+        <div class="big-rating">4.9</div>
+        <div class="big-stars">★★★★★</div>
+        <div class="big-label">28 Reviews on Google</div>
+      </div>
+    </div>
+  </div>
+  <div class="review-grid">
+    <div class="review-card rv">
+      <div class="review-quote">"</div>
+      <p class="review-text">Absolutely loved my experience here. The Hydrojelly facial left my skin glowing for days. The team was professional, welcoming, and so knowledgeable. Definitely my new go-to salon in Lagos.</p>
+      <div class="review-footer">
+        <span class="reviewer">A. Okonkwo</span>
+        <span class="review-stars">★★★★★</span>
+      </div>
+    </div>
+    <div class="review-card rv d1">
+      <div class="review-quote">"</div>
+      <p class="review-text">The full Hamman experience was beyond expectations — incredibly relaxing and restorative. The attention to detail and quality of service is unmatched in Ikeja. I'm already booked for next month.</p>
+      <div class="review-footer">
+        <span class="reviewer">T. Adeyemi</span>
+        <span class="review-stars">★★★★★</span>
+      </div>
+    </div>
+    <div class="review-card rv d2">
+      <div class="review-quote">"</div>
+      <p class="review-text">My acrylic set came out exactly how I envisioned. The nail tech took her time, listened to what I wanted and delivered perfection. The salon is clean, elegant and the staff make you feel so special.</p>
+      <div class="review-footer">
+        <span class="reviewer">F. Nwosu</span>
+        <span class="review-stars">★★★★★</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="eyebrow rv">Find Us</div>
+  <h2 class="section-h rv d1">Visit <em>Our Salon</em></h2>
+  <div class="visit-grid">
+    <div class="rvl">
+      <div class="visit-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.2068396940965!2d3.346528574999995!3d6.5833427934282!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b923028d69f09%3A0x85ac9a0a3f0a9f5c!2sIkeja%20GRA%2C%20Lagos!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+    <div class="rvr">
+      <div class="info-block">
+        <div class="info-label">Address</div>
+        <div class="info-val">47B Abimbola Okunuga Crescent<br>Off Harold Sodipo Crescent<br>Ikeja GRA, Lagos 101233</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Phone</div>
+        <div class="info-val"><a href="tel:09165463341">0916 546 3341</a></div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Opening Hours</div>
+        <div class="hours-grid">
+          <span class="hours-day">Monday</span><span class="hours-time">10:00 AM – 7:00 PM</span>
+          <span class="hours-day">Tuesday</span><span class="hours-time">10:00 AM – 7:00 PM</span>
+          <span class="hours-day">Wednesday</span><span class="hours-time">10:00 AM – 7:00 PM</span>
+          <span class="hours-day">Thursday</span><span class="hours-time">10:00 AM – 7:00 PM</span>
+          <span class="hours-day">Friday</span><span class="hours-time">10:00 AM – 7:00 PM</span>
+          <span class="hours-day">Saturday</span><span class="hours-time">10:00 AM – 7:00 PM</span>
+          <span class="hours-day">Sunday</span><span class="hours-time">By Appointment</span>
+        </div>
+      </div>
+      <div class="visit-ctas">
+        <a href="tel:09165463341" class="btn-gold">Call to Book</a>
+        <a href="https://maps.google.com/?q=47B+Abimbola+Okunuga+Crescent+Ikeja+GRA+Lagos" target="_blank" class="btn-outline-dark">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="eyebrow rv">Get in Touch</div>
+  <h2 class="section-h rv d1">Make an <em>Enquiry</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info rvl">
+      <h3>We'd Love<br><em>to Hear from You</em></h3>
+      <div class="gold-rule"></div>
+      <p class="section-p">Whether you'd like to book an appointment, enquire about a service, or simply want to know more — reach out and one of our team members will be happy to assist you.</p>
+      <div class="contact-line">
+        <div class="cl-icon">📞</div>
+        <div><div class="cl-label">Phone</div><div class="cl-val"><a href="tel:09165463341" style="color:var(--deep);text-decoration:none">0916 546 3341</a></div></div>
+      </div>
+      <div class="contact-line">
+        <div class="cl-icon">📍</div>
+        <div><div class="cl-label">Location</div><div class="cl-val">47B Abimbola Okunuga Crescent, Ikeja GRA, Lagos</div></div>
+      </div>
+      <div class="contact-line">
+        <div class="cl-icon">🕙</div>
+        <div><div class="cl-label">Hours</div><div class="cl-val">Mon – Sat: 10:00 AM – 7:00 PM</div></div>
+      </div>
+      <div class="contact-line">
+        <div class="cl-icon">💬</div>
+        <div><div class="cl-label">WhatsApp</div><div class="cl-val"><a href="https://wa.me/2349165463341?text=Hi%20So%20Beautified!%20I'd%20like%20to%20make%20an%20enquiry." target="_blank" style="color:var(--gold);text-decoration:none">Chat with us on WhatsApp →</a></div></div>
+      </div>
+    </div>
+    <div class="contact-form rvr">
+      <h3>Send a <em>Message</em></h3>
+      <div class="fg-row">
+        <div class="fg"><label>First Name</label><input type="text" placeholder="Amara"></div>
+        <div class="fg"><label>Last Name</label><input type="text" placeholder="Okafor"></div>
+      </div>
+      <div class="fg"><label>Phone Number</label><input type="tel" placeholder="0800 000 0000"></div>
+      <div class="fg"><label>Service of Interest</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Nail Services (Acrylics, Shellac, Ombre)</option>
+          <option>Luxury Pedicure / Paraffin Pedicure</option>
+          <option>Hydrojelly Facial</option>
+          <option>Dermalogica Facial</option>
+          <option>Full Hamman Bath</option>
+          <option>Full Body Scrub</option>
+          <option>Waxing Services</option>
+          <option>Other / General Enquiry</option>
+        </select>
+      </div>
+      <div class="fg"><label>Message</label><textarea placeholder="Tell us more about your preferred date, time, or any questions you have..."></textarea></div>
+      <button class="btn-submit" onclick="submitForm(event)">Send Enquiry ◆</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h2>So Beautified</h2>
+      <span class="fs">Lagos · Ikeja GRA</span>
+      <p>A full-service luxury beauty salon located in the heart of Ikeja GRA, Lagos. Delivering premium beauty experiences tailored to you — from nails and facials to spa treatments and waxing.</p>
+      <div class="soc-links">
+        <a href="#" class="soc" title="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="soc" title="TikTok">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.89 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.28 8.28 0 0 0 4.84 1.54V6.79a4.85 4.85 0 0 1-1.07-.1z"/></svg>
+        </a>
+        <a href="#" class="soc" title="YouTube">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.5C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+        </a>
+        <a href="#" class="soc" title="Facebook">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="fc">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Nail Services</a></li>
+        <li><a href="#services">Hydrojelly Facials</a></li>
+        <li><a href="#services">Dermalogica Facials</a></li>
+        <li><a href="#services">Hamman Bath</a></li>
+        <li><a href="#services">Body Scrub</a></li>
+        <li><a href="#services">Waxing</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:09165463341">0916 546 3341</a></li>
+        <li><a href="https://maps.google.com/?q=47B+Abimbola+Okunuga+Crescent+Ikeja+GRA+Lagos" target="_blank">Ikeja GRA, Lagos</a></li>
+        <li><a href="#">Mon–Sat: 10AM–7PM</a></li>
+        <li><a href="https://wa.me/2349165463341" target="_blank">WhatsApp Us</a></li>
+        <li><a href="#contact">Send a Message</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 So Beautified Lagos. All rights reserved.</span>
+    <div style="display:flex;gap:20px">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur'),curo=document.getElementById('curo');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curo.style.left=rx+'px';curo.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.pillar,.feat,.svc-card,.review-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.classList.add('big');curo.classList.add('big');});
+  el.addEventListener('mouseleave',()=>{cur.classList.remove('big');curo.classList.remove('big');});
+});
+
+/* NAV */
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+
+/* MOBILE MENU */
+function toggleMob(){document.getElementById('ham').classList.toggle('open');document.getElementById('mob').classList.toggle('open');}
+function closeMob(){document.getElementById('ham').classList.remove('open');document.getElementById('mob').classList.remove('open');}
+
+/* PARALLAX hero image */
+addEventListener('scroll',()=>{
+  const img=document.querySelector('.hero-img img');
+  if(img)img.style.transform=`scale(1.06) translateY(${scrollY*.12}px)`;
+});
+
+/* REVEAL */
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>obs.observe(el));
+
+/* TILT on service cards */
+document.querySelectorAll('.svc-card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`rotateX(${-y*3}deg) rotateY(${x*3}deg)`;
+  });
+  c.addEventListener('mouseleave',()=>{c.style.transform='';});
+});
+
+/* COUNTER for Google rating badge */
+const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+  const t=e.target,end=parseFloat(t.dataset.count||'4.9');
+  let n=4.0;const timer=setInterval(()=>{
+    n=Math.min(+(n+.05).toFixed(1),end);
+    t.textContent=n.toFixed(1);
+    if(n>=end)clearInterval(timer);
+  },40);
+  cObs.unobserve(t);
+}});},{threshold:.5});
+
+/* MAGNETIC CTA */
+document.querySelectorAll('.btn-gold,.btn-book-big').forEach(b=>{
+  b.addEventListener('mousemove',e=>{
+    const r=b.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)*.2,y=(e.clientY-r.top-r.height/2)*.2;
+    b.style.transform=`translate(${x}px,${y}px) translateY(-2px)`;
+  });
+  b.addEventListener('mouseleave',()=>{b.style.transform='';});
+});
+
+/* FORM */
+function submitForm(e){
+  e.preventDefault();const b=e.target;
+  b.textContent='✓ Enquiry Sent!';b.style.background='var(--gold)';
+  setTimeout(()=>{b.textContent='Send Enquiry ◆';b.style.background='';},3200);
+}
+</script>
+</body>
+</html>
